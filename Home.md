@@ -1,5 +1,7 @@
 # Overview
 
+This plugin is designed to run nightly and scan for new Rock Shop plugin releases. When it finds any new releases they are added to a checklist block on your home screen. Once you have reviewed the release you can tic the checkbox to remove it from the list.
+
 ## Check For New Plugins Job
 
 A new job will be added to your system called `Check For New Plugins`. Each time this job runs it checks the Rock Shop for any new plugins that have been released recently. There are a few configuration options that you may want to tweak, but the job will work fine with the default settings.
@@ -8,12 +10,34 @@ First is the number of `Days Back` to look for plugins. By default this is set f
 
 The one setting that is most likely to be of interest to you is the `Only Show Updates` option. When turned on the job will only look for updates to plugins you have already installed. If you are not interested in learning about any new plugins and just want to know when an update for a plugin you are using is available, you can turn this option on.
 
-The final setting is the `Checklist Template`. This is the Lava that is used to build the detail content of the checklist item that will show up on the home screen. Below is the lava objects that are available to you.
+The final setting is the `Checklist Template`. This is the Lava that is used to build the detail content of the checklist item that will show up on the home screen. Below are the lava objects that are available to you if you want to customize the details at all.
 
 * Release
-* * x
-* Installed Version = Currently installed version number of this plugin or empty string if not installed.
-* RequiresRockUpdate = True if this release requires a newer version of Rock than you currently have.
+  * Id
+  * Guid
+  * VersionLabel
+  * RequiredRockVersion
+  * Description
+  * DocumentationUrl
+  * Package
+    * Id
+    * Guid
+    * Name
+    * Description
+    * Price
+    * IsFree
+    * Vendor
+      * Id
+      * Guid
+      * Name
+    * Rating
+    * SupportUrl
+    * PackageIconBinaryFile
+      * Id
+      * Guid
+      * ImageUrl
+* Installed Version (Currently installed version number of this plugin or empty string if not installed)
+* RequiresRockUpdate (True if this release requires a newer version of Rock than you currently have)
 
 ## Recent Plugins Defined Type
 
