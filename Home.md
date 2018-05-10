@@ -12,6 +12,18 @@ The one setting that is most likely to be of interest to you is the `Only Show U
 
 The final setting is the `Checklist Template`. This is the Lava that is used to build the detail content of the checklist item that will show up on the home screen. Below are the lava objects that are available to you if you want to customize the details at all.
 
+### Per-User Notifications
+
+The normal method the plugin alerts you to new releases is via an Administrative Checklist block. This works great but when one person checks off an item it removes it for all users. Sometimes this is what you want. But some might want each user to decide when to dismiss that notification. Some of your admins may not care about new plugins at all and want to get rid of that notice as soon as possible. Others might want to leave it around for a few days until they have a chance to look into it and see what it has to offer.
+
+Starting in version 2 of the plugin, you can switch from teh default checklist method to per-user notifications. These use the standard Notifications built into Rock. An example of these are when a new version of Rock is released, you get a notification on your homepage telling you. To configure this, you need to set a couple extra options.
+
+1. `Display As Notifications` needs to be turned on.
+2. `Notification Group` should be set to the security role whose (active) members will see these notifications.
+3. `Notification Type` allows you to change the color of the notification: Success (Green); Info (Blue); Warning (Yellow); Danger (Red). The default is Info/Blue.
+
+## Lava Objects
+
 * Release
   * Id
   * Guid
